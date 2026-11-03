@@ -1,4 +1,4 @@
-name = "worker"
+name = "wb-bot"
 main = "worker.py"
 compatibility_date = "2026-11-02"
-compatibility_flags = ["python_workers"]
+compatibility_flags = ["python_workers", "disable_python_external_sdk"]
