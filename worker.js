@@ -1,23 +1,26 @@
 export default {
   async fetch(request, env, ctx) {
-    // --- АВТО-ПРИВЯЗКА ВЕБХУКА ---
-    // При каждом заходе на сайт бот сам обновляет привязку
-    try {
-      await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/setWebhook?url=https://worker.n-d-2026.workers.dev&secret_token=${env.WEBHOOK_SECRET}`);
-    } catch (e) {
-      console.log("Webhook update failed:", e);
-    }
-
-    // Если зашел браузер (не Telegram) — показываем заглушку
+    // 1. ЕСЛИ ЗАШЕЛ БРАУЗЕР (не Telegram) — привязываем вебхук и показываем статус
     const secret = request.headers.get("X-Telegram-Bot-Api-Secret-Token");
     if (!secret) {
-      return new Response("Бот запущен. Открой Telegram и напиши /start.", { status: 200 });
+      // Привязываем вебхук
+      await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/setWebhook?url=https://worker.n-d-2026.workers.dev&secret_token=${env.WEBHOOK_SECRET}`);
+      
+      // Получаем статус
+      const info = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/getWebhookInfo`);
+      const infoText = await info.text();
+      
+      return new Response(
+        "Бот запущен. Открой Telegram и напиши /start.\n\n" + 
+        "Статус вебхука от Telegram:\n" + infoText, 
+        { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8" } }
+      );
     }
 
-    // Проверка секрета от Telegram
+    // 2. ЗАЩИТА ОТ ХАКЕРОВ
     if (secret !== env.WEBHOOK_SECRET) return new Response("forbidden", { status: 403 });
 
-    // Дальше идет обычная логика бота
+    // 3. ЛОГИКА БОТА
     const update = await request.json();
     const msg = update.message || {};
     
