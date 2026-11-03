@@ -1,35 +1,36 @@
 export default {
   async fetch(request, env, ctx) {
-    // 1. АВТО-ПРИВЯЗКА ВЕБХУКА (чтобы не мучить Termux)
-    if (request.url.includes("/setwebhook")) {
-      const url = new URL(request.url);
-      const hookUrl = url.searchParams.get("url");
-      if (!hookUrl) return new Response("Need ?url=...", { status: 400 });
-      
-      const tgRes = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/setWebhook?url=${hookUrl}&secret_token=${env.WEBHOOK_SECRET}`);
-      return new Response(await tgRes.text());
+    // --- АВТО-ПРИВЯЗКА ВЕБХУКА ---
+    // При каждом заходе на сайт бот сам обновляет привязку
+    try {
+      await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/setWebhook?url=https://worker.n-d-2026.workers.dev&secret_token=${env.WEBHOOK_SECRET}`);
+    } catch (e) {
+      console.log("Webhook update failed:", e);
     }
 
-    // 2. Проверка секрета Telegram
+    // Если зашел браузер (не Telegram) — показываем заглушку
     const secret = request.headers.get("X-Telegram-Bot-Api-Secret-Token");
+    if (!secret) {
+      return new Response("Бот запущен. Открой Telegram и напиши /start.", { status: 200 });
+    }
+
+    // Проверка секрета от Telegram
     if (secret !== env.WEBHOOK_SECRET) return new Response("forbidden", { status: 403 });
 
+    // Дальше идет обычная логика бота
     const update = await request.json();
     const msg = update.message || {};
     
-    // 3. Оплата Stars
     if (msg.successful_payment) {
       await this.onPaid(env, msg.chat.id);
       return new Response("OK");
     }
 
-    // 4. Pre-checkout (обязательно)
     if (update.pre_checkout_query) {
       await tgCall(env, "answerPreCheckoutQuery", { pre_checkout_query_id: update.pre_checkout_query.id, ok: true });
       return new Response("OK");
     }
 
-    // 5. Текстовые команды
     const text = (msg.text || "").trim();
     if (text) await this.handleText(env, msg.chat.id, text);
 
@@ -38,7 +39,7 @@ export default {
 
   async handleText(env, chatId, text) {
     if (text.startsWith("/start")) {
-      await say(env, chatId, "Привет! Я слежу за ценами на Wildberries.\n\nПришли ссылку на товар, например:\nhttps://www.wildberries.ru/catalog/14671602/detail.aspx 1500\n(1500 — целевая цена)\n\nБесплатно: 3 товара.\nБезлимит — /buy\nСписок: /list");
+      await say(env, chatId, "Привет! Я слежу за ценами на Wildberries.\n\nПришли ссылку на товар, например:\nhttps://www.wildberries.ru/catalog/14671602/detail.aspx 1500\n\nБесплатно: 3 товара.\nБезлимит — /buy\nСписок: /list");
       return;
     }
 
@@ -80,7 +81,6 @@ export default {
       return;
     }
 
-    // Добавление ссылки
     const match = text.match(/catalog\/(\d+)\/detail/);
     if (match) {
       await this.addTrack(env, chatId, parseInt(match[1]), text);
@@ -90,7 +90,6 @@ export default {
   },
 
   async addTrack(env, chatId, nm, text) {
-    // Проверка лимита
     const user = await env.DB.prepare("SELECT paid_until FROM users WHERE id = ?").bind(chatId).first();
     const paidUntil = user ? user.paid_until : 0;
     const now = Math.floor(Date.now() / 1000);
@@ -103,12 +102,10 @@ export default {
       }
     }
 
-    // Парсинг целевой цены
     let target = 0;
     const tm = text.match(/\s(\d{3,7})\s*$/);
     if (tm) target = parseInt(tm[1]);
 
-    // Запрос цены у WB
     const prices = await wbPrices([nm]);
     const price = prices[nm] || null;
 
@@ -193,4 +190,4 @@ async function tgCall(env, method, payload) {
 
 async function say(env, chatId, text) {
   return tgCall(env, "sendMessage", { chat_id: chatId, text: text });
-  }
+        }
