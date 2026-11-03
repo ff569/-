@@ -1,0 +1,4 @@
+name = "worker"
+main = "worker.py"
+compatibility_date = "2026-11-02"
+compatibility_flags = ["python_workers"]
