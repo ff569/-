@@ -1,0 +1,142 @@
+/* ============================================================
+   Responsive — Mobile-first, safe-area, touch
+   ============================================================ */
+
+@media (min-width: 768px) {
+  .burger {
+    display: none !important;
+  }
+
+  .nav-links {
+    display: flex;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  header {
+    padding: var(--space-md) 0;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Бургер */
+  .burger {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    inset: 0 0 0 0;
+    background: var(--bg);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-lg);
+    transform: translateX(100%);
+    transition: transform 0.4s ease;
+    z-index: 99;
+    padding-top: calc(60px + env(safe-area-inset-top));
+  }
+
+  .nav-links.active {
+    transform: translateX(0);
+  }
+
+  .nav-links a {
+    font-size: 1.25rem;
+  }
+
+  header.hidden {
+    transform: none;
+  }
+
+  /* Hero адаптация */
+  #hero {
+    min-height: 80vh;
+    padding-top: 60px;
+    text-align: center;
+  }
+
+  .hero-content {
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 10vw, 3.5rem);
+  }
+
+  /* About сетка в одну колонку */
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .about-visual {
+    height: 250px;
+  }
+
+  /* Works */
+  .works-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Showcase */
+  .showcase-inner {
+    height: 40vh;
+    min-height: 300px;
+  }
+
+  .showcase-text h2 {
+    font-size: clamp(2rem, 12vw, 3.5rem);
+  }
+
+  /* Safe area для iOS вырезов */
+  body {
+    padding-bottom: calc(env(safe-area-inset-bottom));
+  }
+
+  header {
+    padding-top: calc(var(--space-sm) + env(safe-area-inset-top));
+    padding-bottom: calc(var(--space-sm) + env(safe-area-inset-bottom));
+  }
+
+  /* Тач-таргеты ≥ 48px */
+  .btn,
+  a,
+  button {
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  /* Отключаем канвас на мобильном для производительности */
+  #bg-canvas {
+    display: none;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--bg-gradient);
+    z-index: 0;
+  }
+
+  .hero-content {
+    z-index: 10;
+  }
+}
+
+/* Минимальные размеры для фокуса */
+a:focus-visible,
+button:focus-visible,
+button.magnetic:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}

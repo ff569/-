@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050508">
+  <meta name="description" content="Создаём цифровые вселенные: генеративный дизайн, смелая типографика и интерактивные веб-опыты.">
+  <meta property="og:title" content="VOID STUDIO — Экспериментальный цифровой дизайн">
+  <meta property="og:description" content="Генеративный дизайн, смелая типографика, интерактивные веб-опыты.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://ff569.github.io/-/assets/og-image.jpg">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="VOID STUDIO">
+  <title>VOID STUDIO — Экспериментальный цифровой дизайн</title>
+  <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@700;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/bundled/lenis.min.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="preloader" aria-label="Загрузка сайта" role="status">
+    <div class="preloader-logo">VOID</div>
+    <div class="preloader-bar-wrap"><div id="preloader-progress"></div></div>
+    <div id="preloader-text">Инициализация вселенной…</div>
+  </div>
+  <div id="cursor"></div>
+  <div id="cursor-follower"></div>
+  <header id="header" aria-label="Главная навигация">
+    <div class="header-inner container">
+      <a href="#" class="logo" aria-label="Главная">VOID</a>
+      <nav>
+        <ul class="nav-links" role="menubar">
+          <li role="none"><a href="#hero" role="menuitem">Главная</a></li>
+          <li role="none"><a href="#about" role="menuitem">О студии</a></li>
+          <li role="none"><a href="#works" role="menuitem">Работы</a></li>
+          <li role="none"><a href="#showcase" role="menuitem">Шоукейс</a></li>
+          <li role="none"><a href="#cta" role="menuitem">Контакты</a></li>
+        </ul>
+      </nav>
+      <button class="burger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- Hero -->
+    <section id="hero" aria-label="Главный экран">
+      <canvas id="bg-canvas"></canvas>
+      <div class="hero-content container">
+        <span class="hero-kicker" aria-hidden="true">Студия цифрового дизайна</span>
+        <h1 class="hero-title" id="hero-title">Создаём цифровые вселенные</h1>
+        <p class="hero-desc">Экспериментальный дизайн, генеративный код и смелая типографика для брендов, которые хотят быть первыми.</p>
+        <div class="hero-actions">
+          <a href="#cta" class="btn btn-primary magnetic">Начать проект</a>
+          <a href="#works" class="btn btn-ghost magnetic">Посмотреть работы</a>
+        </div>
+      </div>
+    </section>
+    <!-- Marquee -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>EXPERIMENTAL</span><span>DIGITAL</span><span>SPATIAL</span>
+        <span>VOID STUDIO</span><span>GENERATIVE</span><span>MOTION</span><span>BRAND</span>
+      </div>
+    </div>
+    <!-- About -->
+    <section id="about" aria-label="О студии" data-reveal data-delay="0.2">
+      <div class="container about-grid">
+        <div class="about-text">
+          <h2>О студии</h2>
+          <p>Мы работаем на стыке дизайна и технологии. Каждый проект — отдельная вселенная со своими законами света, звука и движения.</p>
+          <p>Мы верим в смелую типографику, генеративный визуал и интерфейсы, которые запоминаются с первого взгляда.</p>
+        </div>
+        <div class="about-visual" aria-hidden="true"></div>
+      </div>
+    </section>
+    <!-- Works -->
+    <section id="works" aria-label="Галерея работ" data-reveal data-stagger="0.15">
+      <div class="container">
+        <h2 style="text-align:center; margin-bottom: var(--space-md);">Выбранные работы</h2>
+        <div class="works-grid">
+          <article class="work-card" data-reveal-child>
+            <div class="work-card-img" aria-hidden="true"></div>
+            <div class="work-card-info"><h3>Нейроинтерфейс</h3><p>Генеративный визуал в реальном времени.</p></div>
+          </article>
+          <article class="work-card" data-reveal-child>
+            <div class="work-card-img" aria-hidden="true"></div>
+            <div class="work-card-info"><h3>Бренд для архитектурного бюро</h3><p>Брутализм, типографика, пространство.</p></div>
+          </article>
+          <article class="work-card" data-reveal-child>
+            <div class="work-card-img" aria-hidden="true"></div>
+            <div class="work-card-info"><h3>Музыкальный лейбл</h3><p>Тёмный неон, анимация обложек, веб-сайт.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- Showcase / Параллакс -->
+    <section id="showcase" aria-label="Параллакс-шоу" data-parallax data-parallax-speed="0.25">
+      <div class="showcase-inner">
+        <div class="showcase-bg" aria-hidden="true"></div>
+        <div class="showcase-text">
+          <h2 data-reveal data-delay="0.2">Границы между реальностью и кодом стираются</h2>
+          <p>Интерактивные опыты, которые живут в браузере и ощущаются пальцами.</p>
+        </div>
+      </div>
+    </section>
+    <!-- Stats -->
+    <section id="stats" aria-label="Статистика" data-reveal data-delay="0.2">
+      <div class="container stats-grid">
+        <div class="stat-item" data-stat="12" data-stat-suffix="+"><div class="stat-number">0</div><div class="stat-label">лет опыта</div></div>
+        <div class="stat-item" data-stat="87"><div class="stat-number">0</div><div class="stat-label">проектов</div></div>
+        <div class="stat-item" data-stat="3000000" data-stat-suffix="+"><div class="stat-number">0</div><div class="stat-label">просмотров</div></div>
+        <div class="stat-item" data-stat="1"><div class="stat-number">0</div><div class="stat-label">команда</div></div>
+      </div>
+    </section>
+    <!-- CTA -->
+    <section id="cta" aria-label="Призыв к действию" data-reveal data-delay="0.2">
+      <div class="container cta-wrap">
+        <h2>Готовы запустить свою вселенную?</h2>
+        <p>Обсудим ваш проект, идею или просто познакомимся.</p>
+        <a href="mailto:hello@void.studio" class="btn btn-primary magnetic pulse-btn">Обсудить проект</a>
+        <p style="margin-top: var(--space-sm); font-size: 0.85rem; color: var(--text-muted);">Отвечаем в течение 24 часов</p>
+      </div>
+    </section>
+  </main>
+  <footer aria-label="Подвал сайта">
+    <div class="footer-copy">VOID STUDIO © 2026</div>
+    <div class="footer-social" aria-label="Социальные сети">
+      <a href="#" aria-label="Telegram">T</a>
+      <a href="#" aria-label="Instagram">I</a>
+      <a href="#" aria-label="Behance">B</a>
+    </div>
+    <div style="font-size:0.75rem; color:var(--text-muted);">Дизайн и код — внутренняя разработка</div>
+  </footer>
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/interactions.js"></script>
+</body>
+</html>
+  </header>
+  <main>
