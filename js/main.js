@@ -28,43 +28,57 @@
   });
   gsap.ticker.lagSmoothing(0);
 
-  // ---------- ПРЕЛОАДЕР ----------
+  // ---------- ПРЕЛОАДЕЕР ----------
   var preloader = document.getElementById('preloader');
   var preloaderProgress = document.getElementById('preloader-progress');
   var preloaderText = document.getElementById('preloader-text');
+
+  function finishPreloader() {
+    if (!preloader) return;
+    if (preloader.dataset.done === '1') return;
+    preloader.dataset.done = '1';
+
+    gsap.to(preloader, {
+      opacity: 0,
+      duration: 0.5,
+      ease: 'power2.inOut',
+      onComplete: function () {
+        preloader.style.display = 'none';
+        document.body.style.overflow = '';
+        window.dispatchEvent(new Event('site:ready'));
+      }
+    });
+  }
 
   function initPreloader() {
     if (!preloader) return;
 
     var tl = gsap.timeline();
 
-    // Анимация прогресса
     tl.to(preloaderProgress, {
       width: '100%',
-      duration: 1.4,
+      duration: 1.2,
       ease: 'power2.inOut'
     });
 
-    // Текст загрузки
     tl.to(preloaderText, {
       opacity: 1,
-      duration: 0.6
-    }, '-=1.0');
+      duration: 0.5
+    }, '-=0.8');
 
-    // Завершение после загрузки ресурсов
-    window.addEventListener('load', function () {
-      tl.to({}, { duration: 0.5 }).to(preloader, {
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power2.inOut',
-        onComplete: function () {
-          preloader.style.display = 'none';
-          document.body.style.overflow = '';
-          // Запуск основных анимаций после прелоадера
-          window.dispatchEvent(new Event('site:ready'));
-        }
+    // Жёсткий таймаут — прелоадер исчезнет даже если load не наступил (мобилка, медленный CDN)
+    setTimeout(function () {
+      finishPreloader();
+    }, 2500);
+
+    // Если ресурсы загрузились раньше — закрываем чуть позже, чтобы успел прогресс дойти
+    if (document.readyState === 'complete') {
+      setTimeout(finishPreloader, 400);
+    } else {
+      window.addEventListener('load', function () {
+        setTimeout(finishPreloader, 400);
       });
-    });
+    }
   }
 
   initPreloader();
